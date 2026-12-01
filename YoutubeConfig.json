@@ -1,16 +1,16 @@
 {
-	"name": "Youtube",
+	"name": "Youtube (No Comments or Recommendations)",
 	"description": "One of the biggest video platforms owned by Google",
-	"author": "FUTO",
-	"authorUrl": "https://futo.org",
+	"author": "FUTO (Modified by Ultrawide-Enthusiast)",
+	"authorUrl": "https://github.com/Ultrawide-Enthusiast",
 	"platformUrl": "https://youtube.com",
-	"sourceUrl": "https://plugins.grayjay.app/Youtube/YoutubeConfig.json",
-	"repositoryUrl": "https://gitlab.futo.org/videostreaming/plugins/youtube",
+	"sourceUrl": "https://raw.githubusercontent.com/Ultrawide-Enthusiast/grayjay-plugin-youtube/main/YoutubeConfig.json",
+	"repositoryUrl": "https://github.com/Ultrawide-Enthusiast/grayjay-plugin-youtube",
 	"scriptUrl": "./YoutubeScript.js",
 
-	"version": 375,
+	"version": 376,
 	"iconUrl": "./youtube.png",
-	"id": "35ae969a-a7db-11ed-afa1-0242ac120002",
+	"id": "7f3c9b1a-4e2d-48a9-9c10-6b8d2e4f1a03",
 
 	"scriptSignature": "",
 	"scriptPublicKey": "",
@@ -101,6 +101,20 @@
 			"variable": "notifyAIContent",
 			"name": "Notify On AI Content",
 			"description": "Show a message when you open a video marked as AI content.",
+			"type": "Boolean",
+			"default": "false"
+		},
+{
+			"variable": "disableComments",
+			"name": "Disable Comments",
+			"description": "Skip loading video comments and avoid comment network requests.",
+			"type": "Boolean",
+			"default": "false"
+		},
+		{
+			"variable": "disableRecommendations",
+			"name": "Disable Recommendations",
+			"description": "Skip loading home and watch-next video recommendations and avoid network requests.",
 			"type": "Boolean",
 			"default": "false"
 		},
@@ -461,8 +475,10 @@
 	"supportedClaimTypes": [2],
 	"primaryClaimFieldType": 1,
 
-
 	"changelog": {
+		"376": [
+		"Feature: Added settings to disable comments and recommendations"
+		],
         "375": [
             "Fix: Playback attestation in the desktop browser"
         ],

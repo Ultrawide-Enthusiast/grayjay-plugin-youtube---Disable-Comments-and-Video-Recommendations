@@ -3413,9 +3413,15 @@ function constructUrl(base, queryParams) {
 	}
 	return url;
 }
-
+function isSettingDisabled(key) {
+	const raw = _settings?.[key] ?? (typeof plugin !== "undefined" ? plugin?.settings?.[key] : undefined);
+	return raw === true || raw === "true" || raw === "True";
+}
 source.getComments = (url) => {
-    url = convertIfOtherUrl(url);
+	if (isSettingDisabled("disableComments"))
+		return new CommentPager([], false);
+
+	url = convertIfOtherUrl(url);
 	const useLogin = (!!_settings?.authDetails) && bridge.isLoggedIn();
 	if(useLogin)
 		log("USING AUTH FOR COMMENTS");
@@ -3442,17 +3448,11 @@ source.getComments = (url) => {
 	const engagementPanels = initialData.engagementPanels ?? [];
 	return extractTwoColumnWatchNextResultContents_CommentsPager(url, result, useLogin, engagementPanels);
 };
-source.getSubComments = (comment) => {
-	if(typeof comment === 'string')
-		comment = JSON.parse(comment);
-	if(comment.context?.replyContinuation) {
-		return requestCommentPager(comment.contextUrl, comment.context.replyContinuation, comment?.context?.useLogin == 'true', comment?.context?.useMobile == 'true');
-	}
-	else
-		return new CommentPager([], false);
-};
 
 source.getContentRecommendations = (url, initialData) => {
+	if (isSettingDisabled("disableRecommendations"))
+		return new VideoPager([], false);
+
 	const useAuth = !!_settings?.authDetails;
 	url = convertIfOtherUrl(url);
 
